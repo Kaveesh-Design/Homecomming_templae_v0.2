@@ -5,6 +5,7 @@ import InvitationBox3D from './InvitationBox3D';
 import { isWebGLAvailable } from '../utils/webgl';
 import AmbientPetals from './AmbientPetals';
 import floralCornerDark from '../assets/floral-corner.jpg';
+import venueDecorBackdrop from '../assets/gallery/venue-decor.jpg';
 import { soundEngine } from '../utils/soundEngine';
 
 /**
@@ -19,8 +20,8 @@ function FallbackVelvetBox({ config, isOpening, onOpen }) {
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onOpen(); }}
       style={{
         position: 'relative',
-        width: 'min(340px, 84vw)',
-        height: 'min(250px, 62vw)',
+        width: 'min(265px, 68vw)',
+        height: 'min(196px, 50vw)',
         margin: '0 auto',
         perspective: 1100,
         cursor: isOpening ? 'default' : 'pointer',
@@ -167,14 +168,32 @@ export default function OpeningScene({ config, onEnterInvitation, onReady }) {
         padding: 'clamp(1.75rem, 4vh, 3.2rem) 1.25rem',
       }}
     >
-      {/* Subtle warm golden spotlight backdrop */}
+      {/* Atmospheric Homecoming Function Background Image blended seamlessly with the 3D box */}
+      <motion.div
+        aria-hidden="true"
+        initial={{ scale: 1.06, opacity: 0.72 }}
+        animate={isOpening ? { scale: 1.14, opacity: 0.55 } : { scale: 1.02, opacity: 0.78 }}
+        transition={{ duration: isOpening ? 2.4 : 10, ease: [0.22, 1, 0.36, 1] }}
+        style={{
+          position: 'absolute',
+          inset: -16,
+          backgroundImage: `url(${venueDecorBackdrop})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          filter: 'blur(1.4px) saturate(1.1) brightness(0.54)',
+          pointerEvents: 'none',
+          zIndex: 0,
+        }}
+      />
+
+      {/* Deep Red Velvet Vignette & Golden Spotlight blending the image with the surprise box */}
       <div
         aria-hidden="true"
         style={{
           position: 'absolute',
           inset: 0,
           background:
-            'radial-gradient(circle at 50% 52%, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0.05) 36%, transparent 68%)',
+            'radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.24) 0%, rgba(74, 9, 25, 0.52) 42%, rgba(22, 2, 8, 0.86) 100%)',
           pointerEvents: 'none',
           zIndex: 1,
         }}
@@ -269,6 +288,7 @@ export default function OpeningScene({ config, onEnterInvitation, onReady }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            paddingTop: 'clamp(0px, 8vh, 52px)',
             zIndex: 3,
           }}
         >

@@ -37,13 +37,31 @@ export default function InvitationBox3D({
 
     // Scene setup
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x1b030b, 0.055);
+
+    const getResponsiveLayout = (w, h) => {
+      const aspect = w / Math.max(h, 1);
+      const mobile = w < 768;
+      if (aspect < 0.65) {
+        // Narrow portrait phones (e.g. iPhone SE / Android portrait)
+        return { boxScale: 0.62, boxY: -0.34, camY: 3.15, camZ: 8.6, openCamY: 2.35, openCamZ: 6.4, cardEndZ: 1.55 };
+      }
+      if (aspect < 0.9 || mobile) {
+        // Larger portrait phones & small portrait tablets
+        return { boxScale: 0.72, boxY: -0.26, camY: 3.2, camZ: 8.0, openCamY: 2.25, openCamZ: 5.9, cardEndZ: 1.75 };
+      }
+      if (aspect < 1.25) {
+        // Landscape tablets / square windows
+        return { boxScale: 0.88, boxY: -0.08, camY: 3.2, camZ: 7.4, openCamY: 2.15, openCamZ: 5.2, cardEndZ: 2.05 };
+      }
+      // Desktop / wide screens
+      return { boxScale: 1.0, boxY: 0, camY: 3.25, camZ: 7.0, openCamY: 1.9, openCamZ: 4.35, cardEndZ: 2.3 };
+    };
+
+    let layout = getResponsiveLayout(width, height);
 
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 60);
-    const baseCamZ = isMobile ? 8.8 : 7.0;
-    const baseCamY = isMobile ? 3.55 : 3.25;
-    camera.position.set(0, baseCamY, baseCamZ);
-    camera.lookAt(0, 0.15, 0);
+    camera.position.set(0, layout.camY, layout.camZ);
+    camera.lookAt(0, 0.12, 0);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: !isMobile,
@@ -158,21 +176,22 @@ export default function InvitationBox3D({
       emissiveIntensity: 0.06,
     });
 
-    // Subtle reflective dark burgundy floor
-    const floorGeo = new THREE.PlaneGeometry(32, 32);
-    const floorMat = new THREE.MeshStandardMaterial({
-      color: 0x1b040c,
-      roughness: 0.45,
-      metalness: 0.28,
+    // Transparent shadow-catching floor so the homecoming backdrop image blends seamlessly underneath
+    const floorGeo = new THREE.PlaneGeometry(24, 24);
+    const floorMat = new THREE.ShadowMaterial({
+      opacity: 0.45,
+      color: 0x160208,
     });
     const floor = new THREE.Mesh(floorGeo, floorMat);
     floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -0.58;
+    floor.position.y = layout.boxY - 0.52 * layout.boxScale;
     floor.receiveShadow = true;
     scene.add(floor);
 
-    // Master Box Group
+    // Master Box Group (scaled down and positioned cleanly on mobile viewports)
     const boxGroup = new THREE.Group();
+    boxGroup.scale.setScalar(layout.boxScale);
+    boxGroup.position.y = layout.boxY;
     scene.add(boxGroup);
 
     const boxW = 3.2;
@@ -459,8 +478,15 @@ export default function InvitationBox3D({
       if (!container) return;
       const w = container.clientWidth || window.innerWidth;
       const h = container.clientHeight || window.innerHeight;
+      layout = getResponsiveLayout(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      if (!openedRef.current) {
+        camera.position.set(0, layout.camY, layout.camZ);
+        boxGroup.scale.setScalar(layout.boxScale);
+        boxGroup.position.y = layout.boxY;
+        floor.position.y = layout.boxY - 0.52 * layout.boxScale;
+      }
       renderer.setSize(w, h);
     };
     window.addEventListener('resize', onResize);
@@ -481,8 +507,8 @@ export default function InvitationBox3D({
       // 1. Camera glides smoothly toward the velvet box
       tl.to(camera.position, {
         x: 0,
-        y: isMobile ? 2.4 : 2.1,
-        z: isMobile ? 6.1 : 4.7,
+        y: layout.openCamY + 0.28,
+        z: layout.openCamZ + 1.0,
         duration: 1.05,
         ease: 'power2.inOut',
       }, 0);
@@ -546,13 +572,13 @@ export default function InvitationBox3D({
       // 7. Card moves towards the camera while lighting brightens
       tl.to(cardGroup.position, {
         y: 1.82,
-        z: 2.35,
+        z: layout.cardEndZ,
         duration: 1.15,
         ease: 'power2.inOut',
       }, 2.65);
       tl.to(camera.position, {
-        y: isMobile ? 2.0 : 1.9,
-        z: isMobile ? 5.2 : 4.25,
+        y: layout.openCamY,
+        z: layout.openCamZ,
         duration: 1.15,
         ease: 'power2.inOut',
       }, 2.65);
@@ -579,7 +605,7 @@ export default function InvitationBox3D({
 
       if (!openedRef.current) {
         // Gentle luxury levitation & subtle mouse tilt
-        boxGroup.position.y = Math.sin(t * 1.1) * 0.06;
+        boxGroup.position.y = layout.boxY + Math.sin(t * 1.1) * 0.05;
         boxGroup.rotation.y += (pointer.x * 0.28 + Math.sin(t * 0.45) * 0.08 - boxGroup.rotation.y) * 0.04;
         boxGroup.rotation.x += (pointer.y * 0.08 + 0.06 - boxGroup.rotation.x) * 0.04;
       }
