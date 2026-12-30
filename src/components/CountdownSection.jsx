@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
-import RoyalDivider from './RoyalDivider';
 
 function computeRemaining(targetIso) {
   const target = new Date(targetIso).getTime();
@@ -34,8 +33,8 @@ export default function CountdownSection({ config }) {
   const units = [
     { label: 'Days', value: String(timeLeft.days).padStart(2, '0') },
     { label: 'Hours', value: String(timeLeft.hours).padStart(2, '0') },
-    { label: 'Minutes', value: String(timeLeft.minutes).padStart(2, '0') },
-    { label: 'Seconds', value: String(timeLeft.seconds).padStart(2, '0') },
+    { label: 'Mins', value: String(timeLeft.minutes).padStart(2, '0') },
+    { label: 'Secs', value: String(timeLeft.seconds).padStart(2, '0') },
   ];
 
   return (
@@ -43,112 +42,103 @@ export default function CountdownSection({ config }) {
       id="countdown"
       className="velvet-surface"
       style={{
-        padding: 'clamp(4rem, 8vh, 6rem) 0',
+        padding: 'clamp(2rem, 4vh, 2.75rem) 0',
         color: '#fcf6ee',
         overflow: 'hidden',
       }}
     >
-      <div className="section-container" style={{ position: 'relative', zIndex: 2, textAlign: 'center' }}>
+      <div
+        className="section-container"
+        style={{
+          position: 'relative',
+          zIndex: 2,
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 'clamp(1.25rem, 3vw, 2.75rem)',
+          textAlign: 'center',
+        }}
+      >
+        {/* Compact Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.7 }}
         >
-          <p
+          <span
             className="font-sans"
             style={{
-              fontSize: '0.68rem',
-              letterSpacing: '0.32em',
+              display: 'block',
+              fontSize: '0.58rem',
+              letterSpacing: '0.3em',
               textTransform: 'uppercase',
               color: 'rgba(241, 220, 160, 0.8)',
-              margin: '0 0 0.7rem',
+              marginBottom: '0.25rem',
             }}
           >
-            Save The Moment
-          </p>
-
+            Counting Down
+          </span>
           <h2
-            className="font-display gold-text-light"
+            className="font-script gold-text-light"
             style={{
-              fontSize: 'clamp(1.85rem, 4.2vw, 2.9rem)',
-              fontWeight: 500,
-              margin: '0 0 1.25rem',
+              fontSize: 'clamp(1.8rem, 3.2vw, 2.3rem)',
+              lineHeight: 1.08,
+              margin: 0,
             }}
           >
-            Counting Down to Our Special Day
+            To Our Special Day
           </h2>
-
-          <RoyalDivider dark />
         </motion.div>
 
         {timeLeft.expired ? (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+          <div
             style={{
-              maxWidth: 620,
-              margin: '2.75rem auto 0',
-              padding: '2.4rem 2rem',
-              borderRadius: 12,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.6rem',
+              padding: '0.7rem 1.4rem',
+              borderRadius: 999,
               border: '1px solid rgba(212, 175, 55, 0.55)',
-              background: 'rgba(255, 255, 255, 0.06)',
-              backdropFilter: 'blur(8px)',
+              background: 'rgba(255, 255, 255, 0.08)',
             }}
           >
-            <Sparkles size={26} color="#f1dca0" style={{ margin: '0 auto 0.9rem' }} />
-            <h3
-              className="font-script gold-text-light"
-              style={{ fontSize: 'clamp(2.4rem, 5vw, 3.3rem)', margin: '0 0 0.5rem' }}
-            >
+            <Sparkles size={16} color="#f1dca0" />
+            <span className="font-serif" style={{ fontSize: '1.08rem', fontStyle: 'italic' }}>
               The Celebration Has Begun
-            </h3>
-            <p
-              className="font-serif"
-              style={{
-                fontSize: '1.18rem',
-                fontStyle: 'italic',
-                color: 'rgba(255, 246, 234, 0.9)',
-                margin: 0,
-              }}
-            >
-              {config.messages.celebrationStarted}
-            </p>
-          </motion.div>
+            </span>
+          </div>
         ) : (
           <div
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
-              gap: 'clamp(0.85rem, 2.2vw, 1.5rem)',
-              maxWidth: 740,
-              margin: '2.8rem auto 0',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 'clamp(0.5rem, 1.4vw, 0.85rem)',
             }}
           >
             {units.map((unit, idx) => (
               <motion.div
                 key={unit.label}
-                initial={{ opacity: 0, y: 26 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.7, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.55, delay: idx * 0.06 }}
                 style={{
-                  position: 'relative',
-                  padding: 'clamp(1.35rem, 3vw, 2rem) 0.75rem',
-                  borderRadius: 10,
-                  background: 'rgba(255, 252, 247, 0.97)',
+                  minWidth: 'clamp(62px, 15vw, 78px)',
+                  padding: '0.7rem 0.5rem',
+                  borderRadius: 8,
+                  background: 'rgba(255, 252, 247, 0.96)',
                   border: '1px solid rgba(212, 175, 55, 0.78)',
-                  boxShadow:
-                    '0 18px 40px -16px rgba(0, 0, 0, 0.45), inset 0 0 0 4px rgba(110, 15, 36, 0.08)',
+                  boxShadow: '0 10px 24px -12px rgba(0, 0, 0, 0.45)',
                 }}
               >
                 <span
                   className="font-display"
                   style={{
                     display: 'block',
-                    fontSize: 'clamp(2.2rem, 5.2vw, 3.4rem)',
+                    fontSize: 'clamp(1.35rem, 2.8vw, 1.85rem)',
                     fontWeight: 600,
                     lineHeight: 1.05,
                     color: '#6e0f24',
@@ -161,10 +151,10 @@ export default function CountdownSection({ config }) {
                   className="font-sans"
                   style={{
                     display: 'block',
-                    marginTop: '0.55rem',
-                    fontSize: '0.64rem',
+                    marginTop: '0.28rem',
+                    fontSize: '0.52rem',
                     fontWeight: 600,
-                    letterSpacing: '0.26em',
+                    letterSpacing: '0.2em',
                     textTransform: 'uppercase',
                     color: '#9c7834',
                   }}
@@ -175,18 +165,6 @@ export default function CountdownSection({ config }) {
             ))}
           </div>
         )}
-
-        <p
-          className="font-serif"
-          style={{
-            marginTop: '2.2rem',
-            fontSize: '1.12rem',
-            fontStyle: 'italic',
-            color: 'rgba(255, 244, 224, 0.8)',
-          }}
-        >
-          {config.event.dateDisplay} &bull; {config.event.venue}
-        </p>
       </div>
     </section>
   );

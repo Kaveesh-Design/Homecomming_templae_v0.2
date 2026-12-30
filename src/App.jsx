@@ -7,7 +7,6 @@ import HeroInvitation from './components/HeroInvitation';
 import CountdownSection from './components/CountdownSection';
 import EventDetailsSection from './components/EventDetailsSection';
 import GallerySection from './components/GallerySection';
-import RsvpSection from './components/RsvpSection';
 import ThankYouFooter from './components/ThankYouFooter';
 import AmbientPetals from './components/AmbientPetals';
 import FloatingControls from './components/FloatingControls';
@@ -84,7 +83,6 @@ export default function App() {
             <CountdownSection config={invitationConfig} />
             <EventDetailsSection config={invitationConfig} />
             <GallerySection config={invitationConfig} />
-            <RsvpSection config={invitationConfig} />
             <ThankYouFooter config={invitationConfig} />
           </motion.main>
         )}
