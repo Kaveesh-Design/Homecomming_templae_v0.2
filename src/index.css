@@ -1,111 +1,384 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* White & Red Velvet Luxury Palette */
+  --pure-white: #ffffff;
+  --silk-white: #fcfaf7;
+  --ivory: #fff9f0;
+  --soft-cream: #f5ebdd;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Rich Red Velvet */
+  --velvet-bright: #981f38;
+  --velvet-primary: #6e0f24;
+  --royal-maroon: #641e32;
+  --deep-burgundy: #3b1021;
+  --velvet-shadow: #240610;
+  --velvet-night: #18030a;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Champagne & Antique Gold */
+  --gold: #d4af37;
+  --gold-light: #f1dca0;
+  --gold-mist: #f7ebd0;
+  --antique-gold: #b08d57;
+  --gold-deep: #85652a;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  /* Botanical Supporting Tone */
+  --forest-green: #244a38;
+  --forest-soft: #355e49;
+
+  /* Inks */
+  --ink-dark: #2c1018;
+  --ink-muted: #664952;
+  --ink-light: #fcf6ee;
+
+  /* Typography */
+  --font-script: 'Great Vibes', cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Elevation & Radii */
+  --shadow-velvet: 0 30px 70px -20px rgba(36, 6, 16, 0.32), 0 10px 26px -12px rgba(110, 15, 36, 0.22);
+  --shadow-card: 0 22px 54px -22px rgba(59, 16, 33, 0.2), 0 4px 16px rgba(176, 141, 87, 0.12);
+  --shadow-gold: 0 0 32px rgba(212, 175, 55, 0.24);
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--velvet-night);
+  color: var(--ink-dark);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--silk-white);
 }
 
-#root {
-  width: 1126px;
+img {
   max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  display: block;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+::selection {
+  background: rgba(110, 15, 36, 0.16);
+  color: var(--deep-burgundy);
 }
 
-code,
-.counter {
-  font-family: var(--mono);
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--soft-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--velvet-primary), var(--antique-gold));
+  border-radius: 999px;
+}
+
+/* Typography utilities */
+.font-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Metallic Champagne Gold Text */
+.gold-text {
+  background: linear-gradient(
+    135deg,
+    #8d6a2b 0%,
+    #d4af37 28%,
+    #f6e3a8 50%,
+    #c89c2e 74%,
+    #8c6827 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-text-light {
+  background: linear-gradient(
+    135deg,
+    #f8eab8 0%,
+    #d4af37 35%,
+    #fff3cf 58%,
+    #c8a045 85%,
+    #f4dfa0 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.velvet-surface {
+  background:
+    radial-gradient(ellipse at 25% 15%, rgba(152, 31, 56, 0.45), transparent 55%),
+    radial-gradient(ellipse at 80% 85%, rgba(59, 16, 33, 0.9), transparent 60%),
+    linear-gradient(160deg, #5c0c1f 0%, #3d0816 52%, #23040d 100%);
+  position: relative;
+}
+
+.velvet-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 0.75px, transparent 0.75px);
+  background-size: 3px 3px;
+}
+
+/* Silk White Parchment Texture */
+.silk-paper {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.96), rgba(255, 249, 240, 0.85) 60%, rgba(245, 235, 221, 0.75)),
+    var(--pure-white);
+  position: relative;
+}
+
+/* Luxury Double Frame */
+.gold-double-frame {
+  position: relative;
+  border: 1px solid rgba(176, 141, 87, 0.55);
+  box-shadow: var(--shadow-card);
+}
+
+.gold-double-frame::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(110, 15, 36, 0.22);
+  pointer-events: none;
+}
+
+/* Ornamental corners */
+.corner-ornament {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: var(--gold);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 2;
+}
+.corner-ornament.tl {
+  top: 5px;
+  left: 5px;
+  border-width: 2px 0 0 2px;
+}
+.corner-ornament.tr {
+  top: 5px;
+  right: 5px;
+  border-width: 2px 2px 0 0;
+}
+.corner-ornament.bl {
+  bottom: 5px;
+  left: 5px;
+  border-width: 0 0 2px 2px;
+}
+.corner-ornament.br {
+  bottom: 5px;
+  right: 5px;
+  border-width: 0 2px 2px 0;
+}
+
+/* Gold shimmer button */
+.btn-luxury {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.95rem 2.15rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid rgba(212, 175, 55, 0.78);
+  background: linear-gradient(135deg, #6e0f24 0%, #4d0a1a 55%, #6e0f24 100%);
+  color: var(--gold-light);
+  box-shadow: 0 12px 30px -10px rgba(78, 10, 26, 0.6), inset 0 1px 0 rgba(255, 240, 200, 0.28);
+  transition: transform 0.35s var(--ease-luxury), box-shadow 0.35s var(--ease-luxury), border-color 0.35s ease;
+  text-decoration: none;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.btn-luxury::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(246, 227, 168, 0.36), transparent);
+  transform: skewX(-24deg);
+  transition: left 0.7s var(--ease-luxury);
+}
+
+.btn-luxury:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-light);
+  box-shadow: 0 18px 36px -12px rgba(78, 10, 26, 0.72), 0 0 24px rgba(212, 175, 55, 0.26);
+}
+
+.btn-luxury:hover::before {
+  left: 165%;
+}
+
+.btn-luxury:active {
+  transform: translateY(0);
+}
+
+.btn-luxury:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-gold-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.85rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid rgba(176, 141, 87, 0.75);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--velvet-primary);
+  backdrop-filter: blur(8px);
+  transition: all 0.32s var(--ease-luxury);
+  text-decoration: none;
+}
+
+.btn-gold-outline:hover {
+  background: var(--velvet-primary);
+  color: var(--gold-light);
+  border-color: var(--gold);
+  box-shadow: 0 12px 26px -10px rgba(78, 10, 26, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Ornamental section divider */
+.royal-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin: 0 auto;
+}
+
+.royal-divider-line {
+  height: 1px;
+  width: clamp(46px, 12vw, 110px);
+  background: linear-gradient(90deg, transparent, var(--gold), rgba(110, 15, 36, 0.5));
+}
+
+.royal-divider-line.right {
+  background: linear-gradient(90deg, rgba(110, 15, 36, 0.5), var(--gold), transparent);
+}
+
+.royal-divider-diamond {
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: var(--velvet-primary);
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.45);
+}
+
+/* Floating keyframe subtle motion */
+@keyframes shimmerGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(212, 175, 55, 0);
+  }
+}
+
+.animate-pulse-gold {
+  animation: gentlePulse 2.8s ease-in-out infinite;
+}
+
+/* Layout container */
+.section-container {
+  width: min(1160px, calc(100% - 2.25rem));
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .section-container {
+    width: calc(100% - 1.5rem);
+  }
+
+  .gold-double-frame::before {
+    inset: 6px;
+  }
+}
+
+/* Lightbox / Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
